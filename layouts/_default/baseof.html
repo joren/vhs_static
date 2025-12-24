@@ -36,9 +36,24 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            transition: padding 0.3s ease;
+        }
+        header.scrolled {
+            padding: 12px 0;
+        }
+        header .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: justify-content 0.3s ease;
+        }
+        header.scrolled .header-content {
+            justify-content: flex-start;
         }
         header h1 {
-            text-align: center;
             font-size: 2.2em;
             font-weight: 800;
             letter-spacing: -0.03em;
@@ -46,6 +61,10 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            transition: font-size 0.3s ease;
+        }
+        header.scrolled h1 {
+            font-size: 1.5em;
         }
         header h1 a {
             text-decoration: none;
@@ -57,6 +76,18 @@
         }
         header h1 a:hover {
             opacity: 0.8;
+        }
+        header h1 .full-title {
+            display: inline;
+        }
+        header h1 .short-title {
+            display: none;
+        }
+        header.scrolled h1 .full-title {
+            display: none;
+        }
+        header.scrolled h1 .short-title {
+            display: inline;
         }
         .breadcrumb {
             margin-bottom: 25px;
@@ -76,14 +107,38 @@
     {{ block "styles" . }}{{ end }}
 </head>
 <body>
-    <header>
-        <h1><a href="/">{{ .Site.Title }}</a></h1>
+    <header id="header">
+        <div class="header-content">
+            <h1>
+                <a href="/">
+                    <span class="full-title">{{ .Site.Title }}</span>
+                    <span class="short-title">VHS</span>
+                </a>
+            </h1>
+        </div>
     </header>
 
     <div class="container">
         {{ block "breadcrumb" . }}{{ end }}
         {{ block "main" . }}{{ end }}
     </div>
+
+    <script>
+        let lastScroll = 0;
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
 
     {{ block "scripts" . }}{{ end }}
 </body>
