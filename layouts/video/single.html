@@ -1,6 +1,6 @@
-{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }}
+{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }} {{ define "styles"
+}}
 
-{{ define "styles" }}
 <style>
     .video-container {
         background: white;
@@ -73,50 +73,52 @@
         color: #6d28d9;
     }
 </style>
-{{ end }}
 
-{{ define "breadcrumb" }}
+{{ end }} {{ define "breadcrumb" }}
+
 <div class="breadcrumb">
-    <a href="/">Home</a> /
-    <a href="/collections/{{ .Params.collection_id }}/">{{ .Params.collection_name }}</a> /
-    {{ .Title }}
+  <a href="/">Home</a>
+  /
+  <a href="/collections/{{ .Params.collection_id }}/">{{ .Params.collection_name }}</a>
+  / {{ .Title }}
 </div>
-{{ end }}
 
-{{ define "main" }}
+{{ end }} {{ define "main" }}
+
 <a href="/collections/{{ .Params.collection_id }}/" class="back-link">← Back to {{ .Params.collection_name }}</a>
 
 <div class="video-container">
-    <div class="video-player">
-        <iframe
-            src="https://iframe.mediadelivery.net/embed/{{ .Site.Data.config.library_id }}/{{ .Params.video_id }}?autoplay=false&preload=true"
-            loading="lazy"
-            style="border: 0; width: 100%; height: 100%;"
-            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-            allowfullscreen="true">
-        </iframe>
-    </div>
-    <div class="video-info">
-        <h1 class="video-title-main">{{ .Title }}</h1>
+  <div class="video-player">
+    <iframe
+      src="https://iframe.mediadelivery.net/embed/{{ .Site.Data.config.library_id }}/{{ .Params.video_id }}?autoplay=false&preload=true"
+      loading="lazy"
+      style="border: 0; width: 100%; height: 100%;"
+      allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+      allowfullscreen="true"
+    ></iframe>
+  </div>
+  <div class="video-info">
+    <h1 class="video-title-main">{{ .Title }}</h1>
 
-        <div class="video-metadata">
-            <div class="metadata-item">
-                <span class="metadata-label">Duration</span>
-                <span class="metadata-value">{{ .Params.duration_formatted }}</span>
-            </div>
-            <div class="metadata-item">
-                <span class="metadata-label">Resolution</span>
-                <span class="metadata-value">{{ .Params.width }}x{{ .Params.height }}</span>
-            </div>
-            <div class="metadata-item">
-                <span class="metadata-label">Collection</span>
-                <span class="metadata-value">
-                    <a href="/collections/{{ .Params.collection_id }}/">
-                        {{ .Params.collection_name }}
-                    </a>
-                </span>
-            </div>
-        </div>
+    <div class="video-metadata">
+      <div class="metadata-item">
+        <span class="metadata-label">Duration</span>
+        <span class="metadata-value">{{ .Params.duration_formatted }}</span>
+      </div>
+
+      <div class="metadata-item">
+        <span class="metadata-label">Resolution</span>
+        <span class="metadata-value">{{ .Params.width }}x{{ .Params.height }}</span>
+      </div>
+
+      <div class="metadata-item">
+        <span class="metadata-label">Collection</span>
+        <span class="metadata-value">
+          <a href="/collections/{{ .Params.collection_id }}/">{{ .Params.collection_name }}</a>
+        </span>
+      </div>
     </div>
+  </div>
 </div>
+
 {{ end }}
