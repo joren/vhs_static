@@ -85,7 +85,7 @@
 
 {{ end }} {{ define "main" }}
 
-<a href="/collections/{{ .Params.collection_id }}/" class="back-link">← Back to {{ .Params.collection_name }}</a>
+<a href="/collections/{{ .Params.collection_id }}/" class="back-link">← Terug naar {{ .Params.collection_name }}</a>
 
 <div class="video-container">
   <div class="video-player">
@@ -102,17 +102,17 @@
 
     <div class="video-metadata">
       <div class="metadata-item">
-        <span class="metadata-label">Duration</span>
+        <span class="metadata-label">Duur</span>
         <span class="metadata-value">{{ .Params.duration_formatted }}</span>
       </div>
 
       <div class="metadata-item">
-        <span class="metadata-label">Resolution</span>
+        <span class="metadata-label">Resolutie</span>
         <span class="metadata-value">{{ .Params.width }}x{{ .Params.height }}</span>
       </div>
 
       <div class="metadata-item">
-        <span class="metadata-label">Collection</span>
+        <span class="metadata-label">Collectie</span>
         <span class="metadata-value">
           <a href="/collections/{{ .Params.collection_id }}/">{{ .Params.collection_name }}</a>
         </span>
