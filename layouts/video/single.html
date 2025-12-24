@@ -1,0 +1,107 @@
+{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }}
+
+{{ define "styles" }}
+<style>
+    .video-container {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+    .video-player {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #000;
+    }
+    .video-info {
+        padding: 25px;
+    }
+    .video-title-main {
+        font-size: 2em;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+    .video-metadata {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #ecf0f1;
+    }
+    .metadata-item {
+        display: flex;
+        flex-direction: column;
+    }
+    .metadata-label {
+        color: #7f8c8d;
+        font-size: 0.85em;
+        margin-bottom: 5px;
+    }
+    .metadata-value {
+        color: #2c3e50;
+        font-weight: 500;
+    }
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+{{ end }}
+
+{{ define "breadcrumb" }}
+<div class="breadcrumb">
+    <a href="/">Home</a> /
+    <a href="/collections/{{ .Params.collection_id }}/">{{ .Params.collection_name }}</a> /
+    {{ .Title }}
+</div>
+{{ end }}
+
+{{ define "main" }}
+<a href="/collections/{{ .Params.collection_id }}/" class="back-link">← Back to {{ .Params.collection_name }}</a>
+
+<div class="video-container">
+    <div class="video-player">
+        <iframe
+            src="https://iframe.mediadelivery.net/embed/{{ .Site.Data.config.library_id }}/{{ .Params.video_id }}?autoplay=false&preload=true"
+            loading="lazy"
+            style="border: 0; width: 100%; height: 100%;"
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+            allowfullscreen="true">
+        </iframe>
+    </div>
+    <div class="video-info">
+        <h1 class="video-title-main">{{ .Title }}</h1>
+
+        <div class="video-metadata">
+            <div class="metadata-item">
+                <span class="metadata-label">Duration</span>
+                <span class="metadata-value">{{ .Params.duration_formatted }}</span>
+            </div>
+            <div class="metadata-item">
+                <span class="metadata-label">Resolution</span>
+                <span class="metadata-value">{{ .Params.width }}x{{ .Params.height }}</span>
+            </div>
+            <div class="metadata-item">
+                <span class="metadata-label">Views</span>
+                <span class="metadata-value">{{ .Params.views }}</span>
+            </div>
+            <div class="metadata-item">
+                <span class="metadata-label">Collection</span>
+                <span class="metadata-value">
+                    <a href="/collections/{{ .Params.collection_id }}/" style="color: #3498db; text-decoration: none;">
+                        {{ .Params.collection_name }}
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

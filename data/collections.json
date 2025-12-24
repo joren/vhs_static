@@ -1,0 +1,38 @@
+[
+  {
+    "videoLibraryId": 566879,
+    "guid": "41893d23-d6df-4e4a-946d-4ec7fe9d302e",
+    "name": "joren",
+    "videoCount": 2,
+    "totalSize": 42818944781,
+    "previewVideoIds": "da0fef12-9483-418c-9ebc-56dbf5503c17,7ed429c6-4e53-48ad-adc7-0e2196602b7b",
+    "previewImageUrls": []
+  },
+  {
+    "videoLibraryId": 566879,
+    "guid": "c3c8f366-5ca8-4eaa-97ad-0ca7edd3883d",
+    "name": "Huskens & Schrooten",
+    "videoCount": 10,
+    "totalSize": 239953692461,
+    "previewVideoIds": "491d386b-b553-4d29-b038-a20493a25bbb,a7bcb6c7-df99-42ff-8852-78a0f6313588,8c5d63a4-5caa-42a1-9756-d93a701c5737",
+    "previewImageUrls": []
+  },
+  {
+    "videoLibraryId": 566879,
+    "guid": "e9b01ac4-51da-4655-96b0-db69a7970948",
+    "name": "De Groof & De Gauw",
+    "videoCount": 24,
+    "totalSize": 71569967059,
+    "previewVideoIds": "17546dc3-3587-450c-a199-2a1c147fc643,412f87d6-f6de-4449-9300-639d9cb72d8a,6a828877-a2f5-487f-90d8-90c0dc37c0c5",
+    "previewImageUrls": []
+  },
+  {
+    "videoLibraryId": 566879,
+    "guid": "5d4b0fcc-2a2e-45ef-9b3b-29c5df3869d7",
+    "name": "kleinstraat",
+    "videoCount": 31,
+    "totalSize": 98400442708,
+    "previewVideoIds": "c250de3d-8189-47b5-b4d2-9a88fd8d4df5,50196e88-b437-4284-a52b-f452039821f4,d580f860-b05d-4448-8b0c-957e17a67b85",
+    "previewImageUrls": []
+  }
+]

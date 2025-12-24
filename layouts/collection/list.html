@@ -1,0 +1,118 @@
+{{ define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end }}
+
+{{ define "styles" }}
+<style>
+    .videos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    .video-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+    .video-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .video-thumbnail {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .video-thumbnail::after {
+        content: "▶";
+        font-size: 3em;
+        color: white;
+        opacity: 0.8;
+    }
+    .video-content {
+        padding: 15px;
+    }
+    .video-title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        font-size: 0.95em;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .video-meta {
+        display: flex;
+        justify-content: space-between;
+        color: #7f8c8d;
+        font-size: 0.85em;
+    }
+    .collection-header {
+        margin-bottom: 30px;
+    }
+    .collection-title {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+    .collection-stats {
+        color: #7f8c8d;
+        font-size: 1.1em;
+    }
+</style>
+{{ end }}
+
+{{ define "breadcrumb" }}
+<div class="breadcrumb">
+    <a href="/">Home</a> / {{ .Title }}
+</div>
+{{ end }}
+
+{{ define "main" }}
+<div class="collection-header">
+    <h2 class="collection-title">{{ .Title }}</h2>
+    <div class="collection-stats">
+        {{ .Params.video_count }} videos
+    </div>
+</div>
+
+<div class="videos-grid">
+    {{ $collection_id := .Params.collection_id }}
+    {{ $videos := index .Site.Data.videos $collection_id }}
+    {{ if $videos }}
+        {{ range $videos.videos }}
+        <a href="/collections/{{ $collection_id }}/{{ .guid }}/" class="video-card">
+            <div class="video-thumbnail" style="background-image: url('https://{{ $.Site.Data.config.cdn_hostname }}/{{ .guid }}/thumbnail.jpg'); background-size: cover; background-position: center;">
+                <div style="position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.8); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.75em;">
+                    {{ $duration_minutes := div .length 60 }}
+                    {{ $duration_hours := div $duration_minutes 60 }}
+                    {{ $duration_mins_remaining := mod $duration_minutes 60 }}
+                    {{ if gt $duration_hours 0 }}
+                        {{ $duration_hours }}:{{ printf "%02d" $duration_mins_remaining }}:{{ printf "%02d" (mod .length 60) }}
+                    {{ else }}
+                        {{ $duration_minutes }}:{{ printf "%02d" (mod .length 60) }}
+                    {{ end }}
+                </div>
+            </div>
+            <div class="video-content">
+                <div class="video-title">{{ .title }}</div>
+                <div class="video-meta">
+                    <span>{{ .views }} views</span>
+                    <span>{{ .width }}x{{ .height }}</span>
+                </div>
+            </div>
+        </a>
+        {{ end }}
+    {{ end }}
+</div>
+{{ end }}

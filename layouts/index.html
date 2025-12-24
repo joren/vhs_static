@@ -1,0 +1,70 @@
+{{ define "title" }}Collections - {{ .Site.Title }}{{ end }}
+
+{{ define "styles" }}
+<style>
+    .collections-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+    .collection-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+    .collection-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .collection-content {
+        padding: 20px;
+    }
+    .collection-name {
+        font-size: 1.5em;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+    .collection-stats {
+        display: flex;
+        justify-content: space-between;
+        color: #7f8c8d;
+        font-size: 0.9em;
+        margin-top: 10px;
+    }
+    .page-title {
+        font-size: 2em;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+    .page-description {
+        color: #7f8c8d;
+        margin-bottom: 20px;
+    }
+</style>
+{{ end }}
+
+{{ define "main" }}
+<h2 class="page-title">Video Collections</h2>
+<p class="page-description">Browse through our collection of videos organized by category.</p>
+
+<div class="collections-grid">
+    {{ range .Site.Data.collections }}
+    <a href="/collections/{{ .guid }}/" class="collection-card">
+        <div class="collection-content">
+            <div class="collection-name">{{ .name }}</div>
+            <div class="collection-stats">
+                <span>{{ .videoCount }} videos</span>
+                <span>{{ div .totalSize 1073741824 }} GB</span>
+            </div>
+        </div>
+    </a>
+    {{ end }}
+</div>
+{{ end }}
