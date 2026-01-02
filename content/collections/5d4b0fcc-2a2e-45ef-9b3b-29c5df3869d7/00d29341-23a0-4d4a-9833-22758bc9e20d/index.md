@@ -7,7 +7,7 @@ duration: 401
 duration_formatted: "6m"
 width: 720
 height: 576
-views: 0
+views: 1
 date: "2025-12-19T16:04:16.93"
 type: "video"
 ---

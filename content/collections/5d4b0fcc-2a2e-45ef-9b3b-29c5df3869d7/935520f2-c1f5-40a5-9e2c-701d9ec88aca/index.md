@@ -7,7 +7,7 @@ duration: 1971
 duration_formatted: "32m"
 width: 720
 height: 576
-views: 0
+views: 1
 date: "2025-12-20T19:58:58.532"
 type: "video"
 ---

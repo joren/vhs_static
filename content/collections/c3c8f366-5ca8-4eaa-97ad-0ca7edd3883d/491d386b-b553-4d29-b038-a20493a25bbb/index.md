@@ -7,7 +7,7 @@ duration: 3776
 duration_formatted: "1h 2m"
 width: 720
 height: 576
-views: 0
+views: 3
 date: "2025-12-18T17:41:37.948"
 type: "video"
 ---
